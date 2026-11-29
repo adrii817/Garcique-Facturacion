@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garcique Facturación</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <h2>GARCIQUE<span>.</span></h2>
+        <p class="subtitle">FACTURACIÓN</p>
+
+        <nav>
+            <button class="nav active" data-page="dashboard">⌂ Dashboard</button>
+            <button class="nav" data-page="invoices">▤ Facturas</button>
+            <button class="nav" data-page="clients">♙ Clientes</button>
+            <button class="nav" data-page="settings">⚙ Configuración</button>
+        </nav>
+
+        <div class="sidebar-bottom">Garcique C.B. · 2026</div>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p>Bienvenido a Garcique Facturación.</p>
+            </div>
+            <button class="primary" onclick="showPage('new')">+ Nueva factura</button>
+        </header>
+
+        <section id="dashboard" class="page">
+            <div class="stats">
+                <article class="stat">
+                    <p>Facturación total</p>
+                    <h2 id="total-sales">0,00 €</h2>
+                </article>
+                <article class="stat">
+                    <p>Facturas emitidas</p>
+                    <h2 id="invoice-count">0</h2>
+                </article>
+                <article class="stat">
+                    <p>Clientes</p>
+                    <h2 id="client-count">0</h2>
+                </article>
+            </div>
+
+            <div class="panel">
+                <h3>Facturas recientes</h3>
+                <div id="recent-invoices"></div>
+            </div>
+        </section>
+
+        <section id="new" class="page hidden">
+            <div class="panel">
+                <h3>Nueva factura</h3>
+                <form id="invoice-form">
+                    <div class="form-grid">
+                        <label>Número de factura
+                            <input id="number" required>
+                        </label>
+                        <label>Fecha
+                            <input id="date" type="date" required>
+                        </label>
+                    </div>
+
+                    <h3>Datos del cliente</h3>
+                    <div class="form-grid">
+                        <label>Nombre / Empresa
+                            <input id="customer" required>
+                        </label>
+                        <label>NIF / CIF
+                            <input id="nif">
+                        </label>
+                        <label>Dirección
+                            <input id="address">
+                        </label>
+                        <label>Email
+                            <input id="email" type="email">
+                        </label>
+                    </div>
+
+                    <h3>Conceptos</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Descripción</th>
+                                    <th>Cantidad</th>
+                                    <th>Precio (€)</th>
+                                    <th>IVA (%)</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="items"></tbody>
+                        </table>
+                    </div>
+
+                    <button type="button" class="secondary" onclick="addItem()">+ Añadir concepto</button>
+
+                    <div class="totals">
+                        <p>Base imponible: <strong id="subtotal">0,00 €</strong></p>
+                        <p>IVA: <strong id="tax">0,00 €</strong></p>
+                        <h2>Total: <span id="grand-total">0,00 €</span></h2>
+                    </div>
+
+                    <div class="actions">
+                        <button type="button" class="secondary" onclick="showPage('dashboard')">Cancelar</button>
+                        <button type="submit" class="primary">Guardar factura</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="invoices" class="page hidden">
+            <div class="panel">
+                <h3>Historial de facturas</h3>
+                <div id="all-invoices"></div>
+            </div>
+        </section>
+
+        <section id="clients" class="page hidden">
+            <div class="panel">
+                <h3>Clientes registrados</h3>
+                <div id="all-clients"></div>
+            </div>
+        </section>
+
+        <section id="settings" class="page hidden">
+            <div class="panel">
+                <h3>Datos de la empresa</h3>
+                <label>Nombre comercial
+                    <input id="company-name" value="Garcique C.B.">
+                </label>
+                <label>NIF / CIF
+                    <input id="company-nif" placeholder="Introduce el NIF/CIF">
+                </label>
+                <label>Dirección
+                    <input id="company-address" placeholder="Dirección de la empresa">
+                </label>
+                <button class="primary" onclick="saveSettings()">Guardar configuración</button>
+            </div>
+        </section>
+    </main>
+</div>
+
+<p class="legal-note">Prototipo de facturación. No certificado para VeriFactu ni para emisión fiscal oficial.</p>
+
+<script src="app.js"></script>
+</body>
+</html>
